@@ -15,14 +15,22 @@
     <!-- Units -->
     <div class="max-w-5xl mx-auto space-y-10">
       <div v-for="unit in units" :key="unit.to">
-        <NuxtLink
-          :to="unit.to"
-          class="group flex items-center gap-3 mb-5"
-        >
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-white text-lg font-black shadow-lg shadow-primary/20">{{ unit.number }}</div>
-          <h2 class="text-2xl font-black text-maintext group-hover:text-primary transition-colors">{{ unit.title }}</h2>
-          <span class="text-primary opacity-0 group-hover:opacity-100 transition-opacity">&larr;</span>
-        </NuxtLink>
+        <div class="flex flex-wrap items-center gap-3 mb-5">
+          <NuxtLink
+            :to="unit.to"
+            class="group flex items-center gap-3"
+          >
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-white text-lg font-black shadow-lg shadow-primary/20">{{ unit.number }}</div>
+            <h2 class="text-2xl font-black text-maintext group-hover:text-primary transition-colors">{{ unit.title }}</h2>
+            <span class="text-primary opacity-0 group-hover:opacity-100 transition-opacity">&larr;</span>
+          </NuxtLink>
+          <NuxtLink
+            v-if="unit.review"
+            :to="unit.review"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500 text-white text-sm font-black shadow-md shadow-amber-500/30 hover:bg-amber-600 transition-colors"
+            title="سلايدر مراجعة الوحدة"
+          >🧠 مراجعة الوحدة</NuxtLink>
+        </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div
             v-for="lesson in unit.lessons"
@@ -78,10 +86,18 @@ const slides: Record<string, string> = {
   '/unit-02/lesson-01': '/unit-02/slides',
   '/unit-02/lesson-02': '/unit-02/slides-2',
   '/unit-02/lesson-03': '/unit-02/slides-3',
+  '/unit-01/lesson-01': '/unit-01/slides-1',
+  '/unit-03/lesson-01': '/unit-03/slides',
+  '/unit-03/lesson-02': '/unit-03/slides-2',
+  '/unit-03/lesson-03': '/unit-03/slides-3',
+  '/unit-04/lesson-01': '/unit-04/slides-1',
+  '/unit-04/lesson-02': '/unit-04/slides-2',
+  '/unit-04/lesson-03': '/unit-04/slides-3',
+  '/unit-04/lesson-04': '/unit-04/slides-4',
 }
 
 // ⁦…⁩ keep lesson numbers such as 1-2 from flipping to 2-1 inside Arabic text
-const units = [
+const units: { number: string; to: string; title: string; review?: string; lessons: { to: string; icon: string; label: string; title: string }[] }[] = [
   {
     number: '١',
     to: '/unit-01',
@@ -107,6 +123,7 @@ const units = [
     number: '٣',
     to: '/unit-03',
     title: 'الوحدة الثالثة: تطبيقات الويب',
+    review: '/unit-03/review',
     lessons: [
       { to: '/unit-03/lesson-01', icon: '🧱', label: 'الدرس ⁦3-1⁩', title: 'البنية العامة لتطبيقات الويب' },
       { to: '/unit-03/lesson-02', icon: '🔁', label: 'الدرس ⁦3-2⁩', title: 'طرق اتصال تطبيقات الويب' },

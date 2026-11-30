@@ -62,6 +62,18 @@
       </NuxtLink>
 
       <NuxtLink
+        to="/unit-03/review"
+        class="group glass-panel p-5 flex items-center gap-4 border-2 border-amber-300/50 hover:border-amber-400/70 hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+      >
+        <span class="text-3xl">🧠</span>
+        <div class="flex-1 min-w-0">
+          <h2 class="text-lg font-black text-amber-600">سلايدر مراجعة الوحدة الثالثة</h2>
+          <p class="text-sm text-mutedtext font-semibold">ملخص الدروس الثلاثة · الوحدة في طلب واحد · أخطاء شائعة · أسئلة على نمط الامتحان</p>
+        </div>
+        <span class="text-amber-600">&larr;</span>
+      </NuxtLink>
+
+      <NuxtLink
         to="/unit-03/assessments"
         class="group glass-panel p-5 flex items-center gap-4 border-2 border-primary/20 hover:border-primary/40 hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
       >
