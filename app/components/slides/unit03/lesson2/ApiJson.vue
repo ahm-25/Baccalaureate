@@ -79,7 +79,7 @@
       </div>
 
       <!-- ───── f2: objects and arrays ───── -->
-      <div v-else key="structs" class="absolute inset-0">
+      <div v-else-if="f === 2" key="structs" class="absolute inset-0">
         <!-- the response, with each structure outlined as it is explained -->
         <div class="sl-in absolute left-[70px] top-[150px] w-[560px] h-[420px] rounded-3xl border-2 border-white/15 bg-black/60 overflow-hidden" style="--d: .2s">
           <div class="h-[36px] bg-slate-800/80 flex items-center px-4 font-mono text-[15px] text-emerald-300">GET /api/weather?city=Cairo</div>
@@ -118,6 +118,77 @@
           </div>
         </div>
       </div>
+
+      <!-- ───── f3: the front end shows the JSON ───── -->
+      <div v-else key="ui" class="absolute inset-0">
+        <!-- the response -->
+        <div class="sl-in absolute left-[50px] top-[150px] w-[430px] h-[372px] rounded-3xl border-2 border-white/15 bg-black/60 overflow-hidden" style="--d: .6s">
+          <div class="h-[34px] bg-slate-800/80 flex items-center px-4 font-mono text-[14px] text-emerald-300">HTTP/1.1 200 OK · application/json</div>
+          <div class="px-6 pt-3 font-mono text-[20px] leading-[34px] text-slate-200" dir="ltr">
+            <div>{</div>
+            <div class="pl-6"><span class="k">"city"</span>: <span class="hl hl-amber" style="--d: 1.8s">"Cairo"</span>,</div>
+            <div class="pl-6"><span class="k">"temperature"</span>: <span class="hl hl-green" style="--d: 3.6s">31</span>,</div>
+            <div class="pl-6"><span class="k">"forecast"</span>: <span class="hl hl-pink" style="--d: 5.4s">[33, 30, 29]</span>,</div>
+            <div class="pl-6"><span class="k">"wind"</span>: {</div>
+            <div class="pl-12"><span class="k">"speed"</span>: <span class="hl hl-violet" style="--d: 7.6s">12</span>,</div>
+            <div class="pl-12"><span class="k">"direction"</span>: <span class="hl hl-violet" style="--d: 7.6s">"N"</span></div>
+            <div class="pl-6">}</div>
+            <div>}</div>
+          </div>
+        </div>
+
+        <!-- the request + the JavaScript that places each value -->
+        <div class="absolute left-[490px] top-[150px] w-[320px] flex justify-center">
+          <span class="sl-pop px-3 py-1.5 rounded-xl border-2 border-sky-400 bg-sky-950 font-mono text-[14px] font-bold text-sky-100 whitespace-nowrap" style="--d: .2s" dir="ltr">📡 fetch('/api/weather?city=Cairo')</span>
+        </div>
+        <div v-for="m in maps" :key="m.code" class="absolute left-[490px] w-[320px] flex items-center gap-2" :style="{ top: `${m.y}px` }" dir="ltr">
+          <div class="sl-in flex-1 flex items-center gap-2" :style="{ '--d': `${m.at + 0.2}s` }">
+            <span class="px-2.5 py-1 rounded-lg border-2 font-mono text-[15px] font-bold whitespace-nowrap" :class="m.cls">{{ m.code }}</span>
+            <span class="flex-1 h-[3px] rounded" :class="m.line"></span>
+            <span class="text-[18px] font-black" :class="m.text">▶</span>
+          </div>
+        </div>
+
+        <!-- the weather app the user sees -->
+        <div class="sl-in absolute left-[820px] top-[150px] w-[400px] h-[400px] rounded-3xl border-2 border-sky-400/70 bg-gradient-to-b from-sky-900 to-indigo-950 overflow-hidden" style="--d: .4s">
+          <div class="h-[30px] bg-black/30 flex items-center gap-1.5 px-3">
+            <span class="w-2 h-2 rounded-full bg-rose-400"></span><span class="w-2 h-2 rounded-full bg-amber-400"></span><span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span class="ml-2 text-[11px] font-mono text-slate-300">weather.example</span>
+          </div>
+          <div class="px-5 pt-3" dir="rtl">
+            <!-- city -->
+            <div class="h-[40px] flex items-center justify-between">
+              <span class="ui-in ui-amber text-[24px] font-black text-white" style="--d: 2.4s">📍 Cairo</span>
+              <span class="text-[14px] font-bold text-slate-400">طقس اليوم</span>
+            </div>
+            <!-- temperature -->
+            <div class="h-[100px] flex items-center justify-center gap-4">
+              <span class="ui-in text-[60px] leading-none" style="--d: 4.2s">☀️</span>
+              <span class="ui-in ui-green text-[66px] font-black text-white leading-none" style="--d: 4.2s" dir="ltr">31°</span>
+            </div>
+            <!-- forecast -->
+            <div class="mt-2 grid grid-cols-3 gap-2">
+              <div v-for="(d, i) in days" :key="d.name" class="ui-in ui-pink h-[94px] rounded-2xl bg-white/10 flex flex-col items-center justify-center gap-0.5"
+                   :style="{ '--d': `${6 + i * 0.3}s` }">
+                <span class="text-[13px] font-bold text-slate-300">{{ d.name }}</span>
+                <span class="text-[24px] leading-none">{{ d.icon }}</span>
+                <span class="text-[20px] font-black text-white" dir="ltr">{{ d.t }}°</span>
+              </div>
+            </div>
+            <!-- wind -->
+            <div class="ui-in ui-violet mt-3 h-[50px] rounded-2xl bg-white/10 flex items-center justify-between px-4" style="--d: 8.2s">
+              <span class="text-[17px] font-black text-white">💨 الرياح</span>
+              <span class="text-[17px] font-black text-white"><span dir="ltr">12</span> كم/س · الشمال <span class="font-mono" dir="ltr">(N)</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="absolute top-[536px] left-[50px] w-[740px] flex justify-center">
+          <span class="sl-in sl-badge !text-[17px] border-emerald-400/60 bg-emerald-600/15 text-emerald-100" style="--d: 9.4s" dir="rtl">
+            ✅ نفس الكود يعمل لأي مدينة: تتغير القيم في JSON، فتتغير الشاشة تلقائيًا
+          </span>
+        </div>
+      </div>
     </Transition>
   </div>
 </template>
@@ -132,7 +203,21 @@ const head = computed(() => [
   { icon: '🧩', title: 'واجهة برمجة التطبيقات (API)', sub: 'قواعد واضحة تسمح لبرنامج بطلب بيانات أو وظائف من برنامج آخر' },
   { icon: '📦', title: 'صيغة JSON', sub: 'JavaScript Object Notation' },
   { icon: '🗂️', title: 'الكائنات والمصفوفات في JSON', sub: 'كائنات ومصفوفات وقيم بسيطة' },
+  { icon: '🖥️', title: 'من JSON إلى الواجهة الأمامية', sub: 'يقرأ JavaScript الرد ويضع كل قيمة في مكانها على الشاشة' },
 ][props.f]!)
+
+// f3: each value of the response and where the front end shows it (y = row of the app card)
+const maps = [
+  { code: 'data.city', y: 218, at: 1.8, cls: 'border-amber-400 bg-amber-950 text-amber-100', line: 'bg-amber-400/70', text: 'text-amber-300' },
+  { code: 'data.temperature', y: 292, at: 3.6, cls: 'border-emerald-400 bg-emerald-950 text-emerald-100', line: 'bg-emerald-400/70', text: 'text-emerald-300' },
+  { code: 'data.forecast[i]', y: 404, at: 5.4, cls: 'border-pink-400 bg-pink-950 text-pink-100', line: 'bg-pink-400/70', text: 'text-pink-300' },
+  { code: 'data.wind.speed', y: 494, at: 7.6, cls: 'border-violet-400 bg-violet-950 text-violet-100', line: 'bg-violet-400/70', text: 'text-violet-300' },
+]
+const days = [
+  { name: 'غدًا', icon: '☀️', t: 33 },
+  { name: 'بعد غد', icon: '⛅', t: 30 },
+  { name: 'اليوم الثالث', icon: '🌤️', t: 29 },
+]
 
 // f2: the weather response extended with an array and a nested object
 const structs = [
@@ -154,6 +239,19 @@ const notes = [
 </script>
 
 <style scoped>
+/* f3: a JSON value lights up, then the matching part of the app appears with the same colour */
+.hl { border-radius: .35rem; padding: 0 .15em; animation: hl 1.4s ease var(--d) forwards; }
+.hl-amber { color: #fcd34d; --c: 251,191,36; }
+.hl-green { color: #6ee7b7; --c: 52,211,153; }
+.hl-pink { color: #f9a8d4; --c: 244,114,182; }
+.hl-violet { color: #c4b5fd; --c: 167,139,250; }
+@keyframes hl { 30% { background: rgba(var(--c), .4); box-shadow: 0 0 0 3px rgba(var(--c), .7) } 100% { background: rgba(var(--c), .15); box-shadow: 0 0 0 2px rgba(var(--c), .5) } }
+.ui-in { opacity: 0; animation: uiIn .6s cubic-bezier(.3,1.5,.5,1) var(--d) forwards; }
+@keyframes uiIn { from { opacity: 0; transform: scale(.6) } to { opacity: 1; transform: none } }
+.ui-amber, .ui-green, .ui-pink, .ui-violet { border-radius: 1rem; }
+.ui-pink, .ui-violet { box-shadow: inset 0 0 0 2px rgba(var(--c), .55); }
+.ui-pink { --c: 244,114,182; }
+.ui-violet { --c: 167,139,250; }
 .wire-v { background: repeating-linear-gradient(90deg, #8b5cf6 0 14px, transparent 14px 22px); }
 .wire-g { background: repeating-linear-gradient(90deg, #10b981 0 14px, transparent 14px 22px); }
 .msg { opacity: 0; }

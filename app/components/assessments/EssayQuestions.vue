@@ -42,6 +42,7 @@
           <li v-for="(point, i) in essay.answer" :key="i">{{ point }}</li>
         </ul>
         <AssessmentsNestedDiagram v-if="essay.diagram" :labels="essay.diagram" class="mt-4" />
+        <AssessmentsClientServerDiagram v-if="essay.figure === 'client-server'" class="mt-4" />
       </div>
     </div>
   </div>
