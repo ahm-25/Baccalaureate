@@ -112,6 +112,24 @@
         </div>
         <span class="text-accent opacity-0 group-hover:opacity-100 transition-opacity">&larr;</span>
       </NuxtLink>
+      <!-- Unit 3 exam models (questions from the assessments) -->
+      <h3 class="text-lg font-black text-maintext mt-8 mb-4">📝 أربعة نماذج امتحانات على الوحدة الثالثة (من التقييمات)</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+        <NuxtLink
+          v-for="item in unit3Models"
+          :key="item.to"
+          :to="item.to"
+          class="group glass-panel p-5 hover:shadow-xl hover:shadow-accent/10 hover:border-accent/30 transition-all duration-300 hover:-translate-y-1"
+        >
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">📝</span>
+            <div class="flex-1 min-w-0">
+              <h4 class="text-base font-black text-maintext group-hover:text-accent transition-colors">{{ item.title }}</h4>
+            </div>
+            <span class="text-accent opacity-0 group-hover:opacity-100 transition-opacity">&larr;</span>
+          </div>
+        </NuxtLink>
+      </div>
     </div>
     <!-- Unit 4 -->
     <div class="max-w-5xl mx-auto mb-12">
@@ -182,6 +200,10 @@ const unit3Lessons = [
   { to: '/exams/it-lesson-3-2', icon: '🔗', title: 'الدرس ⁦3-2⁩: طرق اتصال تطبيقات الويب' },
   { to: '/exams/it-lesson-3-3', icon: '💻', title: 'الدرس ⁦3-3⁩: أساسيات تقنية الواجهة الأمامية' },
 ]
+const unit3Models = ['الأول', 'الثاني', 'الثالث', 'الرابع'].map((name, i) => ({
+  to: `/exams/it-unit-3-model-${i + 1}`,
+  title: `النموذج ${name}`,
+}))
 
 const unit4Lessons = [
   { to: '/exams/it-lesson-4-1', icon: '🖼️', title: 'الدرس ⁦4-1⁩: أنواع الوسائط وخصائصها' },
