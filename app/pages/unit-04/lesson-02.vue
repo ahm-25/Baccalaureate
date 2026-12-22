@@ -26,6 +26,20 @@
         section-id="practice-quiz"
       />
     </section>
+    <!-- 50 new MCQs on lessons 4-1 and 4-2 -->
+    <div class="max-w-4xl mx-auto px-4 md:px-6 my-12">
+      <NuxtLink
+        to="/exams/it-unit-4-mcq-lessons-1-2"
+        class="group flex items-center gap-4 rounded-3xl bg-gradient-to-l from-indigo-600 to-sky-500 p-6 text-white shadow-xl shadow-indigo-500/20 transition-all hover:-translate-y-1 hover:shadow-2xl"
+      >
+        <span class="text-4xl">🎯</span>
+        <div class="flex-1 min-w-0">
+          <h3 class="text-xl md:text-2xl font-black">50 سؤال اختيار من متعدد على الدرسين ⁦4-1⁩ و⁦4-2⁩</h3>
+          <p class="text-sm md:text-base text-sky-50 font-semibold mt-1">أسئلة جديدة محلولة بالكامل، أغلبها مواقف تطبيقية، مع شرح لكل إجابة</p>
+        </div>
+        <span class="text-2xl transition-transform group-hover:-translate-x-1">&larr;</span>
+      </NuxtLink>
+    </div>
     <DesignLesson14Reflect />
     <DesignLesson14NextLesson />
 

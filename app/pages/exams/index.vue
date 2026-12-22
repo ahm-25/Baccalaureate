@@ -163,6 +163,17 @@
         </div>
         <span class="text-secondary opacity-0 group-hover:opacity-100 transition-opacity">&larr;</span>
       </NuxtLink>
+      <!-- 50 new MCQs on lessons 4-1 and 4-2 -->
+      <NuxtLink
+        to="/exams/it-unit-4-mcq-lessons-1-2"
+        class="group mt-4 glass-panel p-5 flex items-center gap-3 hover:shadow-xl hover:shadow-secondary/10 hover:border-secondary/30 transition-all duration-300 hover:-translate-y-1"
+      >
+        <span class="text-2xl">🎯</span>
+        <div class="flex-1">
+          <h3 class="text-base font-black text-maintext group-hover:text-secondary transition-colors">50 سؤال اختيار من متعدد على الدرسين ⁦4-1⁩ و⁦4-2⁩</h3>
+        </div>
+        <span class="text-secondary opacity-0 group-hover:opacity-100 transition-opacity">&larr;</span>
+      </NuxtLink>
     </div>
     <!-- Back to Home -->
     <div class="max-w-5xl mx-auto mt-12 text-center">

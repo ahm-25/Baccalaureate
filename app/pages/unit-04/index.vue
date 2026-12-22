@@ -53,6 +53,18 @@
       </NuxtLink>
 
       <NuxtLink
+        to="/exams/it-unit-4-mcq-lessons-1-2"
+        class="group glass-panel p-5 flex items-center gap-4 border-2 border-indigo-300/40 hover:border-indigo-400/60 hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+      >
+        <span class="text-3xl">🎯</span>
+        <div class="flex-1 min-w-0">
+          <h2 class="text-lg font-black text-indigo-600">50 سؤال اختيار من متعدد على الدرسين ⁦4-1⁩ و⁦4-2⁩</h2>
+          <p class="text-sm text-mutedtext font-semibold">أسئلة جديدة محلولة بالكامل مع شرح لكل إجابة</p>
+        </div>
+        <span class="text-indigo-600">&larr;</span>
+      </NuxtLink>
+
+      <NuxtLink
         to="/unit-03"
         class="group glass-panel p-5 flex items-center gap-4 border-2 border-accent/20 hover:border-accent/40 hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
       >
